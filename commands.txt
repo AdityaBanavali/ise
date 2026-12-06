@@ -1,0 +1,41 @@
+# 1. First-time setup on a new device (macOS / Linux)
+cd smart-energy-dashboard
+
+# Backend setup
+cd backend
+python3 -m venv .venv
+.venv/bin/pip install --upgrade pip
+.venv/bin/pip install -r requirements.txt
+cd ..
+
+# Frontend setup
+cd frontend
+npm install
+cd ..
+
+# 2. Run both backend and frontend in one command
+chmod +x dev.sh
+./dev.sh
+
+# 3. Or run Backend & Frontend in separate terminals
+# Terminal 1 (Backend - Port 8000):
+cd backend && .venv/bin/uvicorn main:app --reload --host 0.0.0.0 --port 8000
+
+# Terminal 2 (Frontend - Port 5173, exposed on LAN for other devices):
+cd frontend && npm run dev -- --host 0.0.0.0
+
+# 4. Run Frontend pointing to another device's LAN IP (replace <HOST_IP> with backend machine IP, e.g. 192.168.1.50):
+cd frontend && VITE_API_URL=http://<HOST_IP>:8000 npm run dev -- --host 0.0.0.0
+
+# 5. Find your local LAN IP (macOS / Linux)
+ipconfig getifaddr en0 || hostname -I
+
+# 6. Test ESP32 POST /api/data endpoint from terminal
+curl -X POST http://127.0.0.1:8000/api/data \
+  -H "Content-Type: application/json" \
+  -d '{"motion":false,"voltage":230.5,"current":0.21,"power":48.4,"energy":0.15}'
+
+Libraries to install 
+PZEM004Tv30 (by Jakub Mandula)
+
+ArduinoJson (by Benoit Blanchon)
