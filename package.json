@@ -1,0 +1,28 @@
+{
+  "name": "smart-energy-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-Powered Smart Energy Waste Management System",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AdityaBanavali/ise.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "lucide-react": "^1.88.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5"
+  }
+}
